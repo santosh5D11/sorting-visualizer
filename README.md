@@ -35,4 +35,4 @@ A web-based sorting algorithm visualizer built using HTML, CSS and JavaScript.
 
 ## Author
 
-Built as a sorting algorithm visualization project.
+Motapandle Santosh
