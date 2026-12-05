@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Sorting Visualizer</title>
+    <title>SORTIFY | Sorting Visualizer</title>
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -15,70 +15,174 @@
   </head>
 
   <body>
-    <header class="main-header">
-      <h1 class="title">Sorting Visualizer</h1>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="brand">
+          <span class="brand-icon">S</span>
+          <span>SORTIFY</span>
+        </div>
 
-      <nav class="navbar navbar-dark">
-        <div class="container-fluid controls-container">
-          <button
-            type="button"
-            id="new_array"
-            class="btn btn-outline-info new-array"
-          >
-            New Array
+        <span class="header-tag">ALGORITHM VISUALIZER</span>
+      </header>
+
+      <!-- Main Heading -->
+      <section class="hero-section">
+        <p class="eyebrow">LEARN • VISUALIZE • UNDERSTAND</p>
+        <h1>Sorting Visualizer</h1>
+        <p class="hero-description">
+          Watch algorithms bring order to chaos. Explore how different sorting
+          algorithms work.
+        </p>
+      </section>
+
+      <!-- Controls -->
+      <section class="control-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Sorting Algorithms</h2>
+            <p>Choose an algorithm to get started</p>
+          </div>
+
+          <span class="status-indicator">
+            <span class="status-dot"></span>
+            Ready
+          </span>
+        </div>
+
+        <!-- Algorithm Buttons -->
+        <div class="sorting-buttons">
+          <button type="button" id="bubble" class="sort-btn sort">
+            Bubble Sort
           </button>
 
-          <div class="sorting-buttons">
-            <button
-              type="button"
-              id="bubble"
-              class="btn btn-outline-info bubble sort"
-            >
-              Bubble Sort
-            </button>
+          <button type="button" id="selection" class="sort-btn sort">
+            Selection Sort
+          </button>
 
-            <button
-              type="button"
-              id="selection"
-              class="btn btn-outline-info selection sort"
-            >
-              Selection Sort
-            </button>
+          <button type="button" id="insertion" class="sort-btn sort">
+            Insertion Sort
+          </button>
 
-            <button
-              type="button"
-              id="insertion"
-              class="btn btn-outline-info insertion sort"
-            >
-              Insertion Sort
-            </button>
+          <button type="button" id="quick" class="sort-btn sort">
+            Quick Sort
+          </button>
 
-            <button
-              type="button"
-              id="quick"
-              class="btn btn-outline-info quick sort"
-            >
-              Quick Sort
-            </button>
+          <button type="button" id="merge" class="sort-btn sort">
+            Merge Sort
+          </button>
+        </div>
 
-            <button
-              type="button"
-              id="merge"
-              class="btn btn-outline-info merge sort"
-            >
-              Merge Sort
-            </button>
+        <div class="control-divider"></div>
+
+        <!-- Selected Algorithm -->
+        <div class="selected-info">
+          <span>Selected Algorithm:</span>
+          <strong id="selected_algorithm">Bubble Sort</strong>
+        </div>
+
+        <!-- Array Size -->
+        <div class="slider-control">
+          <div class="slider-heading">
+            <label for="array_size">Array Size</label>
+            <span id="array_size_value">10</span>
+          </div>
+
+          <input type="range" id="array_size" min="10" max="100" value="10" />
+
+          <div class="slider-labels">
+            <span>10 Elements</span>
+            <span>100 Elements</span>
           </div>
         </div>
-      </nav>
-    </header>
 
-    <!-- Bars will be displayed here -->
-    <main>
-      <div id="array_container"></div>
-    </main>
+        <!-- Animation Speed -->
+        <div class="slider-control">
+          <div class="slider-heading">
+            <label for="speed">Animation Speed</label>
+            <span id="speed_value">50</span>
+          </div>
 
-    <script src="js_files/sorting.js" defer></script>
+          <input type="range" id="speed" min="1" max="100" value="50" />
+
+          <div class="slider-labels">
+            <span>Slow</span>
+            <span>Fast</span>
+          </div>
+        </div>
+
+        <!-- Start Pause Reset -->
+        <div class="sorting-controls">
+          <button type="button" id="start" class="start-btn">▶ Start</button>
+
+          <button type="button" id="pause" class="pause-btn" disabled>
+            ⏸ Pause
+          </button>
+
+          <button type="button" id="reset" class="reset-btn">↻ Reset</button>
+        </div>
+
+        <div class="control-divider"></div>
+
+        <!-- Generate New Array -->
+        <div class="array-controls">
+          <div>
+            <p class="control-label">ARRAY CONTROLS</p>
+            <p class="control-description">Generate a fresh random array</p>
+          </div>
+
+          <button type="button" id="new_array" class="generate-btn">
+            <span>↻</span> Generate New Array
+          </button>
+        </div>
+      </section>
+
+      <!-- Visualization -->
+      <section class="visualization-panel">
+        <div class="visualization-heading">
+          <div>
+            <p class="control-label">LIVE VISUALIZATION</p>
+            <h2>Array Elements</h2>
+          </div>
+
+          <span class="visualization-badge">● LIVE</span>
+        </div>
+
+        <div id="array_container"></div>
+
+        <!-- Legend -->
+        <div class="legend">
+          <div>
+            <span class="legend-dot cyan"></span>
+            Unsorted
+          </div>
+
+          <div>
+            <span class="legend-dot red"></span>
+            Comparing
+          </div>
+
+          <div>
+            <span class="legend-dot yellow"></span>
+            Selected
+          </div>
+
+          <div>
+            <span class="legend-dot green"></span>
+            Sorted
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>Built with HTML, CSS & JavaScript</p>
+        <p>© 2026 SORTIFY</p>
+      </footer>
+    </div>
+
+    <!-- JavaScript files -->
+    <script src="js_files/sorting.js"></script>
     <script src="js_files/bubble.js"></script>
     <script src="js_files/selection.js"></script>
     <script src="js_files/insertion.js"></script>
