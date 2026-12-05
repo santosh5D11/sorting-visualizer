@@ -26,6 +26,8 @@ function generateArray() {
 
     bar.style.height = array[i] + "%";
 
+    bar.dataset.value = array[i];
+
     container.appendChild(bar);
   }
 }

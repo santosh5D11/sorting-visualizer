@@ -3,13 +3,29 @@ function wait(delay) {
 }
 
 // Swap two bars
+// Swap two bars
 function swap(el1, el2) {
   const height1 = window.getComputedStyle(el1).height;
   const height2 = window.getComputedStyle(el2).height;
 
   el1.style.height = height2;
   el2.style.height = height1;
+
+  // Swap displayed numbers
+  const value1 = el1.dataset.value;
+  const value2 = el2.dataset.value;
+
+  el1.dataset.value = value2;
+  el2.dataset.value = value1;
 }
+
+// function swap(el1, el2) {
+//   const height1 = window.getComputedStyle(el1).height;
+//   const height2 = window.getComputedStyle(el2).height;
+
+//   el1.style.height = height2;
+//   el2.style.height = height1;
+// }
 
 // Bubble Sort
 async function bubbleSort() {

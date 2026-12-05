@@ -125,3 +125,17 @@ body {
 
   transition: height 0.2s ease;
 }
+
+.bar {
+  position: relative;
+}
+
+.bar::after {
+  content: attr(data-value);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: white;
+}
